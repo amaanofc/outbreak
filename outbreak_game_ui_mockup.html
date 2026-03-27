@@ -1,0 +1,391 @@
+
+<style>
+@keyframes bpulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
+@keyframes bpulse2 { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+@keyframes bpulse3 { 0%,100%{transform:scale(1)} 50%{transform:scale(0.95)} }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.45} }
+@keyframes enterV { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+@keyframes tickscroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+#ogm { background:#050508;width:100%;border-radius:10px;overflow:hidden;position:relative;min-height:450px;user-select:none }
+.ogm-ov { position:absolute;inset:0;transition:opacity 0.38s }
+.ogm-view { position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 0.32s }
+.ogm-view.on { opacity:1;pointer-events:auto;animation:enterV 0.32s ease-out }
+.mz { cursor:pointer;position:absolute }
+.mz:hover .mb { border-color:#40406a!important }
+.mb { transition:border-color 0.18s }
+.bo { animation:bpulse 3.2s ease-in-out infinite }
+.bm { animation:bpulse2 2.8s ease-in-out infinite 0.4s }
+.bi { animation:bpulse3 2.5s ease-in-out infinite 0.8s }
+.wblink { animation:blink 2.2s ease-in-out infinite }
+</style>
+
+<div id="ogm">
+
+  <div class="ogm-ov" id="ogm-ov">
+    <div style="position:absolute;bottom:0;left:0;right:0;height:38%;background:#0c0a08;border-top:1px solid #1c1812"></div>
+    <div style="position:absolute;bottom:74px;left:50%;transform:translateX(-50%);width:230px;height:24px;background:#101014;border:1px solid #22222e;border-radius:3px"></div>
+    <div style="position:absolute;bottom:80px;left:50%;transform:translateX(-50%);width:210px;height:12px;display:flex;gap:2px;padding:0 10px">
+      <div style="flex:1;height:10px;background:#18181e;border-radius:1px"></div>
+      <div style="flex:2;height:10px;background:#18181e;border-radius:1px"></div>
+      <div style="flex:1;height:10px;background:#18181e;border-radius:1px"></div>
+    </div>
+    <div style="position:absolute;bottom:80px;right:calc(50% - 158px);width:20px;height:30px;background:#101014;border:1px solid #22222e;border-radius:10px 10px 7px 7px"></div>
+    <div style="position:absolute;bottom:82px;left:calc(50% - 182px);width:20px;height:26px;background:#180e08;border:1px solid #281a0e;border-radius:3px 3px 4px 4px"></div>
+
+    <div class="mz" id="mz-l" onclick="fo('l')" style="left:12px;top:52px;width:194px">
+      <div class="mb" style="background:#0c0c14;border:1.5px solid #24243a;border-radius:7px;padding:3px;transform:perspective(480px) rotateY(19deg);transform-origin:right center">
+        <div style="background:#090208;height:148px;border-radius:4px;padding:8px;overflow:hidden">
+          <div style="font-size:8px;color:#992020;letter-spacing:2px;margin-bottom:6px;font-family:var(--font-mono)">CONTAINMENT</div>
+          <div style="display:flex;justify-content:center;margin-bottom:6px">
+            <div style="position:relative;width:58px;height:58px;display:flex;align-items:center;justify-content:center">
+              <div class="bo" style="position:absolute;width:58px;height:58px;background:#1e0404;border-radius:50%;border:1px solid #550808"></div>
+              <div class="bm" style="position:absolute;width:42px;height:42px;background:#2e0606;border-radius:50%"></div>
+              <div class="bi" style="position:absolute;width:28px;height:28px;background:#4a0a0a;border-radius:50%;border:1px solid #991010"></div>
+            </div>
+          </div>
+          <div style="font-size:7px;font-family:var(--font-mono)">
+            <div style="display:flex;justify-content:space-between;color:#553333;margin-bottom:2px"><span>PORTFOLIO HEALTH</span><span class="wblink" style="color:#ee3333">68%</span></div>
+            <div style="height:3px;background:#1a0808;border-radius:2px;margin-bottom:5px"><div style="width:68%;height:100%;background:#cc2222;border-radius:2px"></div></div>
+            <div style="display:flex;justify-content:space-between;color:#442222"><span>STATUS</span><span class="wblink" style="color:#ff8c00">CRITICAL</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="width:24px;height:14px;background:#18181e;margin:0 auto;border-radius:0 0 4px 4px"></div>
+      <div style="text-align:center;font-size:8px;color:#2a2a46;margin-top:3px;font-family:var(--font-mono)">SENTINEL</div>
+    </div>
+
+    <div class="mz" id="mz-c" onclick="fo('c')" style="left:50%;top:16px;transform:translateX(-50%);width:262px">
+      <div class="mb" style="background:#0c0c14;border:1.5px solid #252840;border-radius:7px;padding:4px">
+        <div style="background:#040a12;height:198px;border-radius:4px;padding:8px;overflow:hidden">
+          <div style="display:flex;gap:4px;margin-bottom:5px;border-bottom:1px solid #0c1d2a;padding-bottom:4px">
+            <span style="font-size:7px;color:#4a9fff;background:#0a1c36;padding:2px 5px;border-radius:3px;font-family:var(--font-mono)">PRICE</span>
+            <span style="font-size:7px;color:#2a3a4a;padding:2px 5px;font-family:var(--font-mono)">CORR</span>
+            <span style="font-size:7px;color:#2a3a4a;padding:2px 5px;font-family:var(--font-mono)">VOL</span>
+            <span style="font-size:7px;color:#2a3a4a;padding:2px 5px;font-family:var(--font-mono)">FLOW</span>
+            <span style="font-size:7px;color:#2a3a4a;padding:2px 5px;font-family:var(--font-mono)">NEWS</span>
+          </div>
+          <div style="font-size:7px;color:#2a4a6a;margin-bottom:3px;font-family:var(--font-mono)">MRDX · VOLK · A3 · A7</div>
+          <svg width="100%" height="92" viewBox="0 0 245 92" preserveAspectRatio="none">
+            <line x1="0" y1="23" x2="245" y2="23" stroke="#091828" stroke-width="0.5"/>
+            <line x1="0" y1="46" x2="245" y2="46" stroke="#091828" stroke-width="0.5"/>
+            <line x1="0" y1="69" x2="245" y2="69" stroke="#091828" stroke-width="0.5"/>
+            <polyline fill="none" stroke="#dd3333" stroke-width="1.5" points="0,18 38,20 76,16 114,25 152,32 190,40 228,55 245,68"/>
+            <polyline fill="none" stroke="#4488cc" stroke-width="1.5" points="0,50 38,48 76,51 114,49 152,50 190,49 228,51 245,50"/>
+            <polyline fill="none" stroke="#ee8800" stroke-width="1.2" points="0,65 38,60 76,68 114,55 152,75 175,55 200,85 245,60"/>
+            <polyline fill="none" stroke="#ee550088" stroke-width="1.2" points="0,70 38,78 76,62 114,72 152,58 175,80 200,62 245,85"/>
+            <line x1="180" y1="0" x2="180" y2="92" stroke="#330808" stroke-width="1" stroke-dasharray="3 3"/>
+          </svg>
+          <div style="background:#140606;border:1px solid #2e1010;border-radius:3px;padding:3px 5px;font-size:7px;color:#ee4444;font-family:var(--font-mono);margin-top:3px">⚠ A3↔A7 correlation break detected · +0.91 → -0.08</div>
+        </div>
+      </div>
+      <div style="width:30px;height:16px;background:#18181e;margin:0 auto;border-radius:0 0 4px 4px"></div>
+      <div style="text-align:center;font-size:8px;color:#2c3660;margin-top:3px;font-family:var(--font-mono)">ANALYST</div>
+    </div>
+
+    <div class="mz" id="mz-r" onclick="fo('r')" style="right:12px;top:52px;width:194px">
+      <div class="mb" style="background:#0c0c14;border:1.5px solid #24243a;border-radius:7px;padding:3px;transform:perspective(480px) rotateY(-19deg);transform-origin:left center">
+        <div style="background:#e4e2dc;height:148px;border-radius:4px;overflow:hidden">
+          <div style="background:#aeaca6;padding:2px 5px;font-size:8px;color:#333;font-family:var(--font-mono);border-bottom:1px solid #9a9890">MERIDIAN COMMS 2.4</div>
+          <div style="padding:5px 6px;font-size:8px;font-family:var(--font-mono);color:#333">
+            <div style="margin-bottom:3px"><span style="color:#0000cc;font-weight:bold">NOVA:</span> <span style="color:#555">Hedge deployed pairs</span></div>
+            <div style="margin-bottom:3px"><span style="color:#006600;font-weight:bold">RIDGE:</span> <span style="color:#555">VaR still elevated</span></div>
+            <div style="margin-bottom:3px"><span style="color:#880088;font-weight:bold">you:</span> <span style="color:#555">corr matrix looks wrong</span></div>
+            <div style="color:#cc0000;font-weight:bold;font-size:7px;margin-top:2px">✓ UNLOCKED: Correlation Cascade</div>
+          </div>
+          <div style="padding:0 5px">
+            <div style="background:#d4d2cc;border:1px solid #aaa;border-radius:2px;padding:2px 5px;font-size:7px;color:#888;font-family:var(--font-mono)">message nova...</div>
+          </div>
+        </div>
+      </div>
+      <div style="width:24px;height:14px;background:#18181e;margin:0 auto;border-radius:0 0 4px 4px"></div>
+      <div style="text-align:center;font-size:8px;color:#2a2a46;margin-top:3px;font-family:var(--font-mono)">COMMS</div>
+    </div>
+
+    <div style="position:absolute;bottom:18px;left:0;right:0;height:18px;background:#040408;border-top:1px solid #141420;overflow:hidden;display:flex;align-items:center">
+      <div style="background:#aa2200;color:#fff;font-size:7px;padding:0 7px;height:100%;display:flex;align-items:center;flex-shrink:0;font-family:var(--font-mono);letter-spacing:1px">LIVE</div>
+      <div style="overflow:hidden;flex:1">
+        <div style="display:inline-block;white-space:nowrap;animation:tickscroll 24s linear infinite;font-size:8px;color:#33344a;font-family:var(--font-mono)">
+          &nbsp;&nbsp;⚡ MRDX abnormal vol +340% pre-market &nbsp;|&nbsp; ⚡ Sector ETF put/call skew 18-month high &nbsp;|&nbsp; ⚡ A3↔A7 spread widening anomaly flagged &nbsp;|&nbsp; ⚡ Fed minutes 14:00 — watch short-end yields &nbsp;|&nbsp; ⚡ VOLK block trade: 2.4M shares detected &nbsp;|&nbsp;&nbsp;&nbsp;⚡ MRDX abnormal vol +340% pre-market &nbsp;|&nbsp; ⚡ Sector ETF put/call skew 18-month high &nbsp;|&nbsp; ⚡ A3↔A7 spread widening anomaly flagged &nbsp;|&nbsp; ⚡ Fed minutes 14:00 — watch short-end yields &nbsp;|&nbsp; ⚡ VOLK block trade: 2.4M shares detected &nbsp;|&nbsp;
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;top:0;left:0;right:0;background:#060610;border-bottom:1px solid #121224;padding:4px 12px;display:flex;align-items:center;justify-content:space-between">
+      <div style="font-size:10px;color:#991a1a;font-family:var(--font-mono);letter-spacing:3px">OUTBREAK</div>
+      <div style="font-size:8px;color:#1e2838;font-family:var(--font-mono)">MERIDIAN CAPITAL &nbsp;·&nbsp; SCENARIO 01: THE CASCADE &nbsp;·&nbsp; 09:52:14</div>
+      <div class="wblink" style="font-size:9px;color:#ff3333;font-family:var(--font-mono)">● CRITICAL</div>
+    </div>
+
+    <div style="position:absolute;bottom:42px;left:50%;transform:translateX(-50%);font-size:8px;color:#1e1e2e;font-family:var(--font-mono);letter-spacing:1px;text-align:center">click any monitor to open</div>
+  </div>
+
+  <div class="ogm-view" id="view-l" style="background:#060208;flex-direction:column;display:flex">
+    <div style="background:#070310;border-bottom:1px solid #1c0808;padding:6px 14px;display:flex;align-items:center;gap:12px;flex-shrink:0">
+      <div style="font-size:9px;color:#882020;font-family:var(--font-mono);letter-spacing:2px">CONTAINMENT UNIT</div>
+      <div style="font-size:8px;color:#2a1010;font-family:var(--font-mono)">MERIDIAN RISK SYSTEMS v1.4 · 3/8 characteristics</div>
+      <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+        <div class="wblink" style="font-size:9px;color:#ff3333;font-family:var(--font-mono)">● ACTIVE THREAT</div>
+        <button onclick="ba()" style="background:#1a0808;color:#553333;border:1px solid #2e1414;border-radius:4px;padding:3px 10px;font-size:9px;cursor:pointer;font-family:var(--font-mono)">← EXIT</button>
+      </div>
+    </div>
+    <div style="display:flex;flex:1;overflow:hidden">
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative">
+        <div style="position:relative;width:220px;height:220px;display:flex;align-items:center;justify-content:center">
+          <div class="bo" style="position:absolute;width:220px;height:220px;background:#1c0404;border-radius:50%;border:1px solid #3e0606;opacity:0.8"></div>
+          <div class="bm" style="position:absolute;width:172px;height:172px;background:#280606;border-radius:50%;border:1px solid #5e0a0a"></div>
+          <div class="bi" style="position:absolute;width:128px;height:128px;background:#360808;border-radius:50%;border:1px solid #880e0e"></div>
+          <div class="bo" style="position:absolute;width:82px;height:82px;background:#4a0a0a;border-radius:50%;border:2px solid #cc1414"></div>
+          <div style="position:absolute;width:38px;height:38px;background:#680c0c;border-radius:50%;border:1px solid #ee2020"></div>
+
+          <div style="position:absolute;top:-36px;left:50%;transform:translateX(-50%);text-align:center">
+            <div style="font-size:9px;color:#ee4444;font-family:var(--font-mono);letter-spacing:1px;white-space:nowrap">Correlation Cascade</div>
+            <div style="width:1px;height:18px;background:#551111;margin:2px auto"></div>
+          </div>
+          <div style="position:absolute;top:24px;right:-148px;font-family:var(--font-mono);white-space:nowrap">
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="width:28px;height:1px;background:#4a1a0a"></div>
+              <span style="font-size:9px;color:#ee6622">Momentum Ignition</span>
+            </div>
+          </div>
+          <div style="position:absolute;top:70px;right:-142px;font-family:var(--font-mono);white-space:nowrap">
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="width:28px;height:1px;background:#3a1a10"></div>
+              <span style="font-size:9px;color:#cc5520">Vol Regime Shift</span>
+            </div>
+          </div>
+          <div style="position:absolute;top:24px;left:-148px;font-family:var(--font-mono);white-space:nowrap;text-align:right">
+            <div style="display:flex;align-items:center;justify-content:flex-end;gap:6px">
+              <span style="font-size:9px;color:#181818;background:#0c0c0c;border-radius:2px;padding:0 4px">████████████</span>
+              <div style="width:28px;height:1px;background:#181818"></div>
+            </div>
+          </div>
+          <div style="position:absolute;top:70px;left:-138px;font-family:var(--font-mono);white-space:nowrap;text-align:right">
+            <div style="display:flex;align-items:center;justify-content:flex-end;gap:6px">
+              <span style="font-size:9px;color:#181818;background:#0c0c0c;border-radius:2px;padding:0 4px">████████</span>
+              <div style="width:28px;height:1px;background:#181818"></div>
+            </div>
+          </div>
+          <div style="position:absolute;bottom:24px;right:-152px;font-family:var(--font-mono);white-space:nowrap">
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="width:28px;height:1px;background:#181818"></div>
+              <span style="font-size:9px;color:#181818;background:#0c0c0c;border-radius:2px;padding:0 4px">█████████████</span>
+            </div>
+          </div>
+          <div style="position:absolute;bottom:24px;left:-130px;font-family:var(--font-mono);white-space:nowrap;text-align:right">
+            <div style="display:flex;align-items:center;justify-content:flex-end;gap:6px">
+              <span style="font-size:9px;color:#181818;background:#0c0c0c;border-radius:2px;padding:0 4px">██████████</span>
+              <div style="width:28px;height:1px;background:#181818"></div>
+            </div>
+          </div>
+          <div style="position:absolute;bottom:-36px;left:50%;transform:translateX(-50%);text-align:center">
+            <div style="width:1px;height:18px;background:#1c1c1c;margin:0 auto 2px"></div>
+            <span style="font-size:9px;color:#181818;background:#0c0c0c;border-radius:2px;padding:0 6px">████████████████</span>
+          </div>
+        </div>
+        <div style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:8px;color:#3a2020;font-family:var(--font-mono);white-space:nowrap">3 / 8 characteristics identified</div>
+      </div>
+      <div style="width:176px;background:#060308;border-left:1px solid #180808;padding:12px;flex-shrink:0;font-family:var(--font-mono)">
+        <div style="font-size:8px;color:#441111;letter-spacing:2px;margin-bottom:12px">FIRM VITALS</div>
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:9px;margin-bottom:3px">
+            <span style="color:#3a2828">PORTFOLIO</span><span class="wblink" style="color:#ee2222">68%</span>
+          </div>
+          <div style="height:4px;background:#180606;border-radius:2px"><div style="width:68%;height:100%;background:#cc2020;border-radius:2px"></div></div>
+        </div>
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:9px;margin-bottom:3px">
+            <span style="color:#3a2818">24H VAR</span><span style="color:#ff8800">HIGH</span>
+          </div>
+          <div style="height:4px;background:#180e06;border-radius:2px"><div style="width:83%;height:100%;background:#cc6600;border-radius:2px"></div></div>
+        </div>
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:9px;margin-bottom:3px">
+            <span style="color:#3a2818">DRAWDOWN</span><span style="color:#ff5500">-12.4%</span>
+          </div>
+          <div style="height:4px;background:#180806;border-radius:2px"><div style="width:57%;height:100%;background:#aa3300;border-radius:2px"></div></div>
+        </div>
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:9px;margin-bottom:3px">
+            <span style="color:#283828">LIQUIDITY</span><span style="color:#44aa44">NOMINAL</span>
+          </div>
+          <div style="height:4px;background:#081408;border-radius:2px"><div style="width:88%;height:100%;background:#228822;border-radius:2px"></div></div>
+        </div>
+        <div style="border-top:1px solid #180808;padding-top:10px;margin-top:6px">
+          <div style="font-size:8px;color:#2e1010;margin-bottom:4px">THREAT LEVEL</div>
+          <div class="wblink" style="font-size:15px;color:#dd2020;font-family:var(--font-mono);font-weight:bold">CRITICAL</div>
+          <div style="font-size:8px;color:#3a1010;margin-top:5px">T+00:47:22</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ogm-view" id="view-c" style="background:#040a12;display:flex;flex-direction:column">
+    <div style="background:#060f1c;border-bottom:1px solid #0c1e2e;padding:0 14px;flex-shrink:0">
+      <div style="padding:6px 0;display:flex;align-items:center;gap:10px">
+        <div style="font-size:9px;color:#2a6a9a;font-family:var(--font-mono);letter-spacing:2px">MERIDIAN ANALYST</div>
+        <div style="font-size:8px;color:#121e28;font-family:var(--font-mono)">09:52:14 · SCENARIO 01: THE CASCADE</div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+          <div class="wblink" style="font-size:8px;color:#cc3333;font-family:var(--font-mono)">⚠ A3↔A7</div>
+          <button onclick="ba()" style="background:#0a1c2e;color:#2a5070;border:1px solid #182e42;border-radius:4px;padding:3px 10px;font-size:9px;cursor:pointer;font-family:var(--font-mono)">← EXIT</button>
+        </div>
+      </div>
+      <div style="display:flex">
+        <div style="padding:5px 12px;font-size:9px;font-family:var(--font-mono);color:#4a9fff;border-bottom:2px solid #4a9fff;cursor:pointer">PRICE</div>
+        <div style="padding:5px 12px;font-size:9px;font-family:var(--font-mono);color:#1e3a52;cursor:pointer">CORR</div>
+        <div style="padding:5px 12px;font-size:9px;font-family:var(--font-mono);color:#1e3a52;cursor:pointer">VOL</div>
+        <div style="padding:5px 12px;font-size:9px;font-family:var(--font-mono);color:#1e3a52;cursor:pointer">ORDER FLOW</div>
+        <div style="padding:5px 12px;font-size:9px;font-family:var(--font-mono);color:#1e3a52;cursor:pointer">NEWS</div>
+      </div>
+    </div>
+    <div style="display:flex;flex:1;overflow:hidden;padding:10px;gap:10px">
+      <div style="flex:1;display:flex;flex-direction:column;gap:8px;overflow:hidden">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <div style="background:#0c1a10;border:1px solid #183620;border-radius:4px;padding:4px 8px;font-size:9px;font-family:var(--font-mono)">
+            <span style="color:#44aa44">MRDX</span> <span style="color:#ee3333">142.30 ▼</span> <span style="color:#2e1010">-5.2%</span>
+          </div>
+          <div style="background:#0a0e1e;border:1px solid #18263a;border-radius:4px;padding:4px 8px;font-size:9px;font-family:var(--font-mono)">
+            <span style="color:#4488cc">VOLK</span> <span style="color:#667788">89.14 ≈</span> <span style="color:#1e2a36">-0.1%</span>
+          </div>
+          <div style="background:#160c06;border:1px solid #281a0e;border-radius:4px;padding:4px 8px;font-size:9px;font-family:var(--font-mono)">
+            <span style="color:#cc6600">A3</span> <span style="color:#ee8800">61.45 ↕</span> <span style="color:#2e1800">+3.8%</span>
+          </div>
+          <div style="background:#160c06;border:1px solid #281a0e;border-radius:4px;padding:4px 8px;font-size:9px;font-family:var(--font-mono)">
+            <span style="color:#cc4400">A7</span> <span style="color:#ee5500">48.20 ↕</span> <span style="color:#2e1200">-4.1%</span>
+          </div>
+          <div style="margin-left:auto;background:#0c0e14;border:1px solid #1c1e28;border-radius:4px;padding:4px 9px;font-size:8px;font-family:var(--font-mono);color:#2a3444;cursor:pointer">📎 clip</div>
+        </div>
+        <div style="flex:1;background:#030810;border:1px solid #0c1c28;border-radius:5px;padding:10px;overflow:hidden">
+          <div style="font-size:8px;font-family:var(--font-mono);margin-bottom:4px;display:flex;gap:10px;color:#1a2e3e">
+            <span style="color:#ee3333">— MRDX</span><span style="color:#4488cc">— VOLK</span><span style="color:#ee8800">— A3</span><span style="color:#ee5500">— A7</span>
+            <span style="margin-left:auto">30min window &nbsp; regime break →</span>
+          </div>
+          <svg width="100%" height="145" viewBox="0 0 460 145" preserveAspectRatio="none">
+            <line x1="0" y1="29" x2="460" y2="29" stroke="#08182a" stroke-width="0.5"/>
+            <line x1="0" y1="58" x2="460" y2="58" stroke="#08182a" stroke-width="0.5"/>
+            <line x1="0" y1="87" x2="460" y2="87" stroke="#08182a" stroke-width="0.5"/>
+            <line x1="0" y1="116" x2="460" y2="116" stroke="#08182a" stroke-width="0.5"/>
+            <polyline fill="none" stroke="#dd3333" stroke-width="2" points="0,18 46,20 92,16 138,26 184,34 230,30 276,44 322,50 368,58 414,66 460,76"/>
+            <polyline fill="none" stroke="#4488cc" stroke-width="1.5" points="0,72 46,70 92,73 138,71 184,72 230,71 276,73 322,71 368,72 414,73 460,72"/>
+            <polyline fill="none" stroke="#ee8800" stroke-width="1.5" points="0,84 46,82 92,85 138,83 184,84 230,83 276,65 322,98 368,52 414,108 460,62"/>
+            <polyline fill="none" stroke="#ee5500" stroke-width="1.5" opacity="0.85" points="0,88 46,90 92,86 138,89 184,87 230,89 276,108 322,58 368,115 414,50 460,118"/>
+            <line x1="276" y1="0" x2="276" y2="145" stroke="#330606" stroke-width="1" stroke-dasharray="3 3"/>
+          </svg>
+        </div>
+        <div style="background:#0a0408;border:1px solid #1c0c0c;border-radius:5px;padding:8px;font-family:var(--font-mono);font-size:8px">
+          <div style="color:#661a1a;margin-bottom:4px;letter-spacing:1px">ALERTS</div>
+          <div style="color:#cc3333;margin-bottom:2px">⚠ 09:48 — A3↔A7 30min corr: +0.91 → -0.08 · δ = -0.99</div>
+          <div style="color:#994422;margin-bottom:2px">⚠ 09:51 — MRDX ask-side pressure 3.4× avg vol, price unmoved</div>
+          <div style="color:#446644">ℹ 09:52 — VOLK holding MRDX pair — potential decoupling signal</div>
+        </div>
+      </div>
+      <div style="width:130px;background:#060c14;border:1px solid #0c1c2a;border-radius:5px;padding:8px;font-family:var(--font-mono);flex-shrink:0;display:flex;flex-direction:column;gap:0">
+        <div style="font-size:8px;color:#18364e;letter-spacing:1px;margin-bottom:8px">INSTRUMENTS</div>
+        <div style="display:flex;flex-direction:column;gap:5px;flex:1">
+          <div style="background:#0a1a2a;border:1px solid #183040;border-radius:4px;padding:5px 7px;font-size:8px;color:#3a7aaa;cursor:pointer">📈 Price Monitor</div>
+          <div style="background:#0c1a0c;border:1px solid #1a2e18;border-radius:4px;padding:5px 7px;font-size:8px;color:#3a8a3a;cursor:pointer">⬡ Corr Matrix</div>
+          <div style="background:#14100a;border:1px solid #281e12;border-radius:4px;padding:5px 7px;font-size:8px;color:#886030;cursor:pointer">◈ Order Flow</div>
+          <div style="background:#100a14;border:1px solid #1e1226;border-radius:4px;padding:5px 7px;font-size:8px;color:#7a4088;cursor:pointer">∿ Vol Surface</div>
+          <div style="background:#0c0c0c;border:1px solid #1c1c1c;border-radius:4px;padding:5px 7px;font-size:8px;color:#404040;cursor:pointer">📰 News Feed</div>
+          <div style="background:#0c0c0c;border:1px solid #1c1c1c;border-radius:4px;padding:5px 7px;font-size:8px;color:#404040;cursor:pointer">⚡ Anomaly Radar</div>
+        </div>
+        <div style="border-top:1px solid #0c1c2a;padding-top:8px;margin-top:8px">
+          <div style="font-size:8px;color:#18364e;margin-bottom:4px">CLIPPED</div>
+          <div style="background:#060e1a;border:1px solid #0c1c2e;border-radius:3px;padding:3px 5px;font-size:7px;color:#2a4862;margin-bottom:3px">📎 Corr 30m</div>
+          <div style="background:#060e1a;border:1px solid #0c1c2e;border-radius:3px;padding:3px 5px;font-size:7px;color:#2a4862">📎 A7 Flow</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ogm-view" id="view-r" style="background:#dddbd5;display:flex;flex-direction:column;font-family:var(--font-mono)">
+    <div style="background:#b6b4ae;border-bottom:2px solid #969490;padding:4px 8px;display:flex;align-items:center;gap:8px;flex-shrink:0">
+      <div style="width:11px;height:11px;background:#cc3333;border-radius:50%;border:1px solid #aa2020"></div>
+      <div style="width:11px;height:11px;background:#eeaa00;border-radius:50%;border:1px solid #cc8800"></div>
+      <div style="width:11px;height:11px;background:#44aa44;border-radius:50%;border:1px solid #228822"></div>
+      <div style="font-size:10px;color:#444;font-weight:bold;margin-left:4px">MERIDIAN COMMS 2.4 — NOVA</div>
+      <button onclick="ba()" style="margin-left:auto;background:#c4c2bc;color:#666;border:1px solid #a8a6a0;border-radius:3px;padding:2px 8px;font-size:9px;cursor:pointer">EXIT</button>
+    </div>
+    <div style="display:flex;flex:1;overflow:hidden">
+      <div style="width:138px;background:#cac8c2;border-right:1px solid #acacaa;padding:6px;flex-shrink:0">
+        <div style="font-size:9px;color:#555;font-weight:bold;margin-bottom:6px">MERIDIAN TEAM</div>
+        <div style="background:#d6d4ce;border:1px solid #b8b6b0;border-radius:3px;padding:5px 7px;margin-bottom:4px;cursor:pointer">
+          <div style="display:flex;align-items:center;gap:5px">
+            <div style="width:8px;height:8px;background:#44cc44;border-radius:50%"></div>
+            <div><div style="font-size:9px;color:#0000cc;font-weight:bold">NOVA</div><div style="font-size:7px;color:#666">Quant Dev</div></div>
+          </div>
+        </div>
+        <div style="background:#c6c4be;border:1px solid #aeacaa;border-radius:3px;padding:5px 7px;margin-bottom:4px;cursor:pointer">
+          <div style="display:flex;align-items:center;gap:5px">
+            <div style="width:8px;height:8px;background:#44cc44;border-radius:50%"></div>
+            <div><div style="font-size:9px;color:#006600;font-weight:bold">RIDGE</div><div style="font-size:7px;color:#666">Risk Mgr</div></div>
+          </div>
+        </div>
+        <div style="background:#c6c4be;border:1px solid #aeacaa;border-radius:3px;padding:5px 7px;margin-bottom:4px;cursor:pointer">
+          <div style="display:flex;align-items:center;gap:5px">
+            <div style="width:8px;height:8px;background:#44cc44;border-radius:50%"></div>
+            <div><div style="font-size:9px;color:#660066;font-weight:bold">SABLE</div><div style="font-size:7px;color:#666">Researcher</div></div>
+          </div>
+        </div>
+        <div style="border-top:1px solid #aeacaa;margin-top:8px;padding-top:6px">
+          <div style="font-size:8px;color:#888;margin-bottom:3px">STATUS</div>
+          <div style="font-size:8px;color:#cc2000">⚠ CRISIS MODE</div>
+        </div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;background:#e4e2dc;overflow:hidden">
+        <div style="background:#ceccc6;border-bottom:1px solid #b6b4ae;padding:4px 10px;font-size:9px;color:#444;display:flex;align-items:center">
+          <div><span style="color:#0000cc;font-weight:bold">NOVA</span> — Chat</div>
+          <div style="margin-left:auto;font-size:8px;color:#888">09:52</div>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:7px">
+          <div>
+            <div style="font-size:8px;color:#888;margin-bottom:2px">RIDGE · 09:47</div>
+            <div style="background:#d4d2cc;border:1px solid #bcbab4;border-radius:3px;padding:5px 8px;font-size:10px;color:#222;max-width:82%">VaR spiking on stat-arb book, can't explain source. Pairs look wrong.</div>
+          </div>
+          <div style="align-self:flex-end">
+            <div style="font-size:8px;color:#888;margin-bottom:2px;text-align:right">you · 09:49</div>
+            <div style="background:#c0d8f4;border:1px solid #a0c0e0;border-radius:3px;padding:5px 8px;font-size:10px;color:#003;max-width:84%">
+              <div style="font-size:8px;color:#446688;margin-bottom:3px">📎 Corr Matrix (30min) &nbsp; 📎 A7 Order Flow</div>
+              30min corr matrix looks totally different from the 30-day. A3/A7 have basically zeroed out. Ask-side pressure on A7 with no price move — someone is absorbing everything. Coordinated pairs decoupling?
+            </div>
+          </div>
+          <div>
+            <div style="font-size:8px;color:#888;margin-bottom:2px">NOVA · 09:49</div>
+            <div style="background:#d4d2cc;border:1px solid #bcbab4;border-radius:3px;padding:5px 8px;font-size:10px;color:#222;max-width:82%">Confirmed. Same signature on A5-A9. Deploying dynamic hedge. Stand by.</div>
+          </div>
+          <div style="background:#ddf0d4;border:1px solid #b8d8a8;border-radius:4px;padding:5px 8px;font-size:9px;color:#1a4a1a;font-weight:bold">✓ UNLOCKED: "Correlation Cascade — Systematic Pair Decoupling"</div>
+          <div>
+            <div style="font-size:8px;color:#888;margin-bottom:2px">NOVA · 09:51</div>
+            <div style="background:#d4d2cc;border:1px solid #bcbab4;border-radius:3px;padding:5px 8px;font-size:10px;color:#222;max-width:82%">Portfolio +8pts. VaR still elevated — more going on. What do you see on vol surface?</div>
+          </div>
+        </div>
+        <div style="border-top:1px solid #bab8b2;padding:6px 10px;background:#d4d2cc">
+          <div style="display:flex;gap:4px;margin-bottom:5px">
+            <div style="background:#b8d0e8;border:1px solid #98b8d4;border-radius:3px;padding:2px 7px;font-size:8px;color:#224;cursor:pointer">📎 Vol Surface</div>
+            <div style="font-size:8px;color:#888;display:flex;align-items:center;gap:2px;cursor:pointer">＋ clip</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <div style="flex:1;background:#e0deda;border:1px solid #b4b2ac;border-radius:3px;padding:5px 8px;font-size:10px;color:#888">message NOVA...</div>
+            <div style="background:#0000cc;color:#fff;border-radius:3px;padding:5px 12px;font-size:9px;cursor:pointer;font-weight:bold">SEND</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+var cur=null,ov=document.getElementById('ogm-ov');
+function fo(id){
+  cur=id;
+  ov.style.opacity='0';ov.style.pointerEvents='none';
+  document.getElementById('view-'+id).classList.add('on');
+}
+function ba(){
+  if(!cur)return;
+  document.getElementById('view-'+cur).classList.remove('on');
+  ov.style.opacity='1';ov.style.pointerEvents='auto';
+  cur=null;
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')ba();});
+</script>

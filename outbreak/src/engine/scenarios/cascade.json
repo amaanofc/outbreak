@@ -1,0 +1,113 @@
+{
+  "id": "cascade",
+  "name": "THE CASCADE",
+  "briefing": "MERIDIAN CAPITAL — PRIORITY ALERT\n\nAt 09:15 EST, our systematic trading infrastructure detected anomalous behavior across multiple asset classes. Initial diagnostics suggest a coordinated attack on our portfolio's statistical relationships.\n\nYour position: Quantitative Analyst, Crisis Response Team.\n\nYour mission: Use the analytical instruments at your disposal to identify the attack's 8 characteristics. Communicate your findings to the team via COMMS. Each correctly identified characteristic will strengthen our defenses.\n\nThe portfolio is bleeding. Every second counts.\n\nStabilize the portfolio before it flatlines.\n\n—  MERIDIAN RISK SYSTEMS v1.4",
+  "characteristics": [
+    {
+      "id": "char_01",
+      "displayLabel": "Correlation Cascade",
+      "groundTruth": "Systematic pair decoupling across historically correlated assets. The attacker is breaking statistical relationships that our pairs-trading algos rely on, causing them to take wrong-way positions.",
+      "keywords": ["correlation", "decoupling", "pairs", "cointegration", "spread", "breakdown", "relationship"],
+      "counterStrategy": "Disable pairs-trading algos on affected pairs. Hedge with sector ETFs.",
+      "portfolioBoost": 8,
+      "virusIntensityReduction": 0.12
+    },
+    {
+      "id": "char_02",
+      "displayLabel": "Momentum Ignition",
+      "groundTruth": "Rapid spoofing and layering to trigger momentum-based algorithms. Large orders are placed and immediately cancelled to create phantom momentum, tricking our trend-following systems.",
+      "keywords": ["momentum", "spoofing", "layering", "trend", "fake orders", "phantom", "ignition", "trigger"],
+      "counterStrategy": "Add latency filters to momentum algos. Require 500ms order persistence.",
+      "portfolioBoost": 8,
+      "virusIntensityReduction": 0.12
+    },
+    {
+      "id": "char_03",
+      "displayLabel": "Vol Regime Shift",
+      "groundTruth": "Artificial volatility injection through coordinated options market manipulation. The attacker is buying deep OTM puts and selling ATM calls to skew our implied vol surface, making our delta hedges malfunction.",
+      "keywords": ["volatility", "vol", "implied", "realized", "skew", "options", "regime", "surface", "iv", "rv", "delta"],
+      "counterStrategy": "Switch to realized vol for hedging. Flatten gamma exposure.",
+      "portfolioBoost": 8,
+      "virusIntensityReduction": 0.12
+    },
+    {
+      "id": "char_04",
+      "displayLabel": "Liquidity Siphon",
+      "groundTruth": "Systematic withdrawal of market-making liquidity through coordinated cancellation of resting orders. The order book is thinning from both sides, creating flash-crash conditions.",
+      "keywords": ["liquidity", "order book", "depth", "thin", "spread", "withdrawal", "market making", "flash crash", "siphon"],
+      "counterStrategy": "Reduce position sizes. Switch to time-weighted execution.",
+      "portfolioBoost": 8,
+      "virusIntensityReduction": 0.12
+    },
+    {
+      "id": "char_05",
+      "displayLabel": "Cross-Asset Contagion",
+      "groundTruth": "The attack is spreading from equities to credit markets. CDS spreads are widening on companies we hold bonds for, creating a feedback loop as our credit models trigger forced selling.",
+      "keywords": ["cross-asset", "contagion", "credit", "cds", "bonds", "spread", "feedback", "forced selling"],
+      "counterStrategy": "Temporarily disable credit-equity cross-hedging.",
+      "portfolioBoost": 8,
+      "virusIntensityReduction": 0.12
+    },
+    {
+      "id": "char_06",
+      "displayLabel": "Dark Pool Manipulation",
+      "groundTruth": "Someone is front-running our dark pool orders by inferring our positioning from public market microstructure signals. Our large block orders are being detected and traded against.",
+      "keywords": ["dark pool", "front-running", "block", "microstructure", "detection", "order flow", "hidden", "large orders"],
+      "counterStrategy": "Randomize dark pool routing. Split blocks into smaller child orders.",
+      "portfolioBoost": 8,
+      "virusIntensityReduction": 0.12
+    },
+    {
+      "id": "char_07",
+      "displayLabel": "News Catalyst Chain",
+      "groundTruth": "Coordinated release of misleading news articles designed to trigger NLP-based trading systems. The headlines contain keywords that our sentiment models interpret as bearish, causing automated selling.",
+      "keywords": ["news", "sentiment", "nlp", "headline", "misleading", "catalyst", "automated", "bearish", "article"],
+      "counterStrategy": "Override NLP sentiment signals. Manual headline review mode.",
+      "portfolioBoost": 8,
+      "virusIntensityReduction": 0.12
+    },
+    {
+      "id": "char_08",
+      "displayLabel": "Basis Trade Unwind",
+      "groundTruth": "The attacker identified our basis trades (cash vs. futures) and is forcing convergence/divergence at the worst times. Our futures-spot basis is being manipulated to trigger margin calls.",
+      "keywords": ["basis", "futures", "cash", "convergence", "divergence", "margin", "unwind", "arbitrage"],
+      "counterStrategy": "Reduce futures leverage. Post additional margin collateral.",
+      "portfolioBoost": 12,
+      "virusIntensityReduction": 0.16
+    }
+  ],
+  "assets": [
+    { "symbol": "MRDX", "name": "Meridian Index", "price": 150.00, "drift": -0.05, "volatility": 0.35 },
+    { "symbol": "VOLK", "name": "Volkmann Corp", "price": 89.50, "drift": -0.02, "volatility": 0.25 },
+    { "symbol": "APEX", "name": "Apex Systems", "price": 62.00, "drift": 0.01, "volatility": 0.40 },
+    { "symbol": "CRUX", "name": "Crux Holdings", "price": 48.75, "drift": -0.03, "volatility": 0.38 },
+    { "symbol": "NOIR", "name": "Noir Analytics", "price": 115.20, "drift": -0.01, "volatility": 0.30 },
+    { "symbol": "FLUX", "name": "Flux Energy", "price": 73.40, "drift": 0.02, "volatility": 0.32 },
+    { "symbol": "HAZE", "name": "Haze Biotech", "price": 95.80, "drift": -0.04, "volatility": 0.45 },
+    { "symbol": "BOLT", "name": "Bolt Financial", "price": 41.30, "drift": 0.00, "volatility": 0.28 }
+  ],
+  "newsEvents": [
+    { "tick": 10, "headline": "MRDX pre-market volume surges 340% — source unknown", "severity": "high" },
+    { "tick": 30, "headline": "Sector ETF put/call skew hits 18-month high", "severity": "high" },
+    { "tick": 50, "headline": "APEX-CRUX spread widening beyond 2σ historical range", "severity": "medium" },
+    { "tick": 80, "headline": "Fed minutes release at 14:00 — short-end yields volatile", "severity": "low" },
+    { "tick": 100, "headline": "VOLK block trade detected: 2.4M shares in dark pool", "severity": "high" },
+    { "tick": 130, "headline": "CDS spreads on NOIR widening 45bps in 20 minutes", "severity": "high" },
+    { "tick": 160, "headline": "Multiple momentum algos triggered simultaneously across HAZE", "severity": "high" },
+    { "tick": 190, "headline": "Implied vol on BOLT 3-month options diverging from realized", "severity": "medium" },
+    { "tick": 220, "headline": "Order book depth on MRDX drops 80% — liquidity crisis", "severity": "critical" },
+    { "tick": 250, "headline": "Unverified report: 'Meridian Capital facing margin pressure'", "severity": "critical" },
+    { "tick": 280, "headline": "FLUX-HAZE basis trade showing unusual divergence pattern", "severity": "medium" },
+    { "tick": 310, "headline": "NLP sentiment models flagging coordinated bearish headlines", "severity": "high" },
+    { "tick": 340, "headline": "Dark pool print: large seller identified across 5 names", "severity": "high" },
+    { "tick": 370, "headline": "Correlation matrix showing structural break — unprecedented", "severity": "critical" },
+    { "tick": 400, "headline": "Portfolio VaR breach: 99th percentile exceeded", "severity": "critical" }
+  ],
+  "pathogen": {
+    "type": "cascade",
+    "correlationBreakRate": 0.003,
+    "volInjectionRate": 0.002,
+    "liquiditySiphonRate": 0.001,
+    "momentumIgnitionProb": 0.05
+  }
+}
