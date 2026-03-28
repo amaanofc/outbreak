@@ -54,8 +54,8 @@ export default function PriceMonitor() {
         <button className="clip-button" onClick={handleClip}>📎 clip</button>
       </div>
 
-      <div className="chart-area">
-        <ResponsiveContainer width="100%" height="100%">
+      <div className="chart-area" style={{ width: '100%', minHeight: 400, flex: 1 }}>
+        <ResponsiveContainer width="100%" height={380}>
           <LineChart data={chartData}>
             <XAxis dataKey="tick" hide />
             <YAxis domain={['auto', 'auto']} hide />

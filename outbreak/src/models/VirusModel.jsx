@@ -11,7 +11,7 @@ import { useGameStore } from '../state/gameStore.js';
  * Works with Bloom postprocessing for sci-fi glow.
  */
 export function VirusModel(props) {
-  const { nodes } = useGLTF('/models/models/virus.glb');
+  const { nodes } = useGLTF('/models/virus.glb');
   const groupRef = useRef();
   const virusIntensity = useGameStore(s => s.virusIntensity);
   const time = useRef(0);
@@ -88,4 +88,4 @@ export function VirusModel(props) {
   );
 }
 
-useGLTF.preload('/models/models/virus.glb');
+useGLTF.preload('/models/virus.glb');

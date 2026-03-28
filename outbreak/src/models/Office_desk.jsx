@@ -19,18 +19,26 @@ export function Model(props) {
         <mesh geometry={nodes.Monitor_1_lambert3_0.geometry} material={materials.lambert3} />
         <mesh geometry={nodes.Monitor_1_lambert7_0.geometry} material={materials.lambert7} />
         <mesh geometry={nodes.Monitor_1_lambert5_0.geometry} material={materials.lambert5} />
+        
+        {/* Render injected left monitor UI directly inside the monitor group! */}
+        {props.leftUI}
       </group>
       <group position={[-15.843, -4.669, 3.685]} rotation={[-0.001, -0.435, -0.006]}>
         <mesh geometry={nodes.Monitor_2_lambert2_0.geometry} material={materials.lambert2} />
         <mesh geometry={nodes.Monitor_2_lambert3_0.geometry} material={materials.lambert3} />
         <mesh geometry={nodes.Monitor_2_lambert7_0.geometry} material={materials.lambert7} />
         <mesh geometry={nodes.Monitor_2_lambert5_0.geometry} material={materials.lambert5} />
+        
+        {/* Render injected right monitor UI */}
+        {props.rightUI}
       </group>
       <group position={[-1.345, -0.209, -10.9]} rotation={[0, 0.266, 0.004]}>
         <mesh geometry={nodes.Mouse_lambert2_0.geometry} material={materials.lambert2} />
         <mesh geometry={nodes.Mouse_lambert7_0.geometry} material={materials.lambert7} />
         <mesh geometry={nodes.Mouse_lambert3_0.geometry} material={materials.lambert3} />
       </group>
+      {/* Baked Stationery Objects Removed per Phase 3 */}
+      {/*
       <group position={[53.734, 4.202, -8.293]} rotation={[1.635, -0.084, 0.554]} scale={[0.598, 8.34, 0.598]}>
         <mesh geometry={nodes.pCylinder6_lambert10_0.geometry} material={materials.lambert10} />
         <mesh geometry={nodes.pCylinder6_lambert7_0.geometry} material={materials.lambert7} />
@@ -46,11 +54,16 @@ export function Model(props) {
         <mesh geometry={nodes.pCylinder8_lambert7_0.geometry} material={materials.lambert7} />
         <mesh geometry={nodes.pCylinder8_lambert8_0.geometry} material={materials.lambert8} />
       </group>
+      */}
       <mesh geometry={nodes.Mouse_pad_lambert6_0.geometry} material={materials.lambert6} position={[-47.404, 3.274, -0.336]} rotation={[0, -0.197, -0.003]} scale={0.214} />
       <mesh geometry={nodes.Keyboard115_lambert6_0.geometry} material={materials.lambert6} />
       <mesh geometry={nodes.Keyboard115_lambert2_0.geometry} material={materials.lambert2} />
-      <mesh geometry={nodes.Desk2_lambert4_0.geometry} material={materials.lambert4} />
-      <mesh geometry={nodes.Desk2_lambert1_0.geometry} material={materials.lambert1} />
+      <mesh geometry={nodes.Desk2_lambert4_0.geometry}>
+        <meshStandardMaterial color="#4a3020" roughness={0.8} map={materials?.lambert4?.map} />
+      </mesh>
+      <mesh geometry={nodes.Desk2_lambert1_0.geometry}>
+        <meshStandardMaterial color="#2a2018" roughness={0.9} map={materials?.lambert1?.map} />
+      </mesh>
       <mesh geometry={nodes.pCylinder2_lambert7_0.geometry} material={materials.lambert7} position={[0, 5.511, 11.075]} rotation={[1.574, 0, 0]} />
       <mesh geometry={nodes.pCylinder3_lambert7_0.geometry} material={materials.lambert7} position={[-36.502, 14.977, 0.205]} rotation={[1.53, 0, 0]} scale={0.358} />
       <mesh geometry={nodes.pCube1_lambert6_0.geometry} material={materials.lambert6} position={[17.013, 21.206, 36.644]} rotation={[0, 0.109, 0.002]} />

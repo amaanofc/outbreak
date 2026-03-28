@@ -15,7 +15,9 @@ export function Model(props) {
   return (
     <group {...props} dispose={null}>
       <group rotation={[-Math.PI / 2, 0, 0]}>
-        <mesh geometry={nodes.phone_a_0.geometry} material={materials.phone_a} position={[0, 0, -0.3]} />
+        <mesh geometry={nodes.phone_a_0.geometry} position={[0, 0, -0.3]}>
+          <meshStandardMaterial color="#1a1a1a" roughness={0.5} metalness={0.8} />
+        </mesh>
       </group>
     </group>
   )

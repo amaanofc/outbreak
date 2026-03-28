@@ -1,7 +1,7 @@
 import { useGLTF } from '@react-three/drei';
 
 export function Room(props) {
-  const { nodes, materials } = useGLTF('/models/models/empty_room_with_tree.glb');
+  const { nodes, materials } = useGLTF('/models/empty_room_with_tree.glb');
 
   // Override materials to be darker for war-room aesthetic
   Object.values(materials).forEach(mat => {
@@ -36,4 +36,4 @@ export function Room(props) {
   );
 }
 
-useGLTF.preload('/models/models/empty_room_with_tree.glb');
+useGLTF.preload('/models/empty_room_with_tree.glb');

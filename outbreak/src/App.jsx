@@ -5,6 +5,8 @@ import Briefing from './scenes/Briefing.jsx';
 import BootSequence from './scenes/BootSequence.jsx';
 import GameScene from './scenes/GameScene.jsx';
 import Debrief from './scenes/Debrief.jsx';
+import PhoneOverlay from './components/ui/PhoneOverlay.jsx';
+import BookOverlay from './components/ui/BookOverlay.jsx';
 import './index.css';
 
 /* ─── Unlock Flash Overlay ──────────────────────────── */
@@ -70,7 +72,11 @@ export default function App() {
       )}
 
       {(gamePhase === 'playing' || gamePhase === 'won' || gamePhase === 'lost') && (
-        <GameScene />
+        <>
+          <GameScene />
+          <PhoneOverlay />
+          <BookOverlay />
+        </>
       )}
 
       {(gamePhase === 'won' || gamePhase === 'lost') && <Debrief />}

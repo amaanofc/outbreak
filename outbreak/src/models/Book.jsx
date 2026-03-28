@@ -15,8 +15,12 @@ export function Model(props) {
   return (
     <group {...props} dispose={null}>
       <group rotation={[-Math.PI / 2, 0, 0]}>
-        <mesh geometry={nodes.Architexture_0.geometry} material={materials.Architexture} />
-        <mesh geometry={nodes.Architexture_1.geometry} material={materials.Bookpage} />
+        <mesh geometry={nodes.Architexture_0.geometry}>
+          <meshStandardMaterial color="#4a6fa5" roughness={0.8} metalness={0.1} />
+        </mesh>
+        <mesh geometry={nodes.Architexture_1.geometry}>
+          <meshStandardMaterial color="#f0f0f0" roughness={0.9} />
+        </mesh>
       </group>
     </group>
   )

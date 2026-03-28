@@ -10,9 +10,9 @@
  * 2. NO SSAO — baked shadows + point lights only. Bloom for virus only.
  * 3. WebSocket race condition handled by BootSequence gate (not here)
  */
-import { Suspense, useRef, useMemo, useEffect, useState } from 'react';
+import React, { Suspense, useRef, useMemo, useEffect, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing';
+import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 
 import { Model as Room } from '../models/Empty_room_with_tree.jsx';
@@ -24,25 +24,18 @@ import { Model as Phone } from '../models/Office_phone.jsx';
 import { Model as Stationery } from '../models/Stationary.jsx';
 
 import { useGameStore } from '../state/gameStore.js';
-import LeftPanel from '../components/panels/LeftPanel.jsx';
-import CenterPanel from '../components/panels/CenterPanel.jsx';
-import RightPanel from '../components/panels/RightPanel.jsx';
+import { useStoryStore } from '../state/storyStore.js';
+import NovaTerminal from '../components/ui/NovaTerminal.jsx';
+import DataCarousel from '../components/ui/DataCarousel.jsx';
 
-/* ─── Camera Fly-In + Parallax ──────────────────────── */
-function CinematicCamera() {
+/* ─── FPS Smooth Mouse Pan Camera ────────────────────── */
+function CameraController() {
   const { camera } = useThree();
   const mouse = useRef({ x: 0, y: 0 });
-  const target = useRef({ x: 0, y: 0 });
-  const flyInProgress = useRef(0);
-  const flyInComplete = useRef(false);
+  const target = useRef(new THREE.Vector3(0, 3.4, -1.5));
 
-  // Camera start (back of room, high up)
-  const START_POS = useMemo(() => new THREE.Vector3(0, 6, 8), []);
-  // Camera end (seated at desk)
-  const END_POS = useMemo(() => new THREE.Vector3(0, 3.2, 2.5), []);
-  const LOOK_AT = useMemo(() => new THREE.Vector3(0, 2.5, -2), []);
-
-  useMemo(() => {
+  // Memory leak fix: use useEffect for side effects and cleanup, not useMemo
+  useEffect(() => {
     const onMove = (e) => {
       mouse.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
       mouse.current.y = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -51,27 +44,21 @@ function CinematicCamera() {
     return () => window.removeEventListener('mousemove', onMove);
   }, []);
 
-  useFrame((_, delta) => {
-    // Fly-in animation (ease-out over ~3 seconds)
-    if (!flyInComplete.current) {
-      flyInProgress.current = Math.min(1, flyInProgress.current + delta * 0.35);
-      const t = 1 - Math.pow(1 - flyInProgress.current, 3); // ease-out cubic
+  // Allocation optimization
+  const dummyTarget = useMemo(() => new THREE.Vector3(), []);
 
-      camera.position.lerpVectors(START_POS, END_POS, t);
-      camera.lookAt(LOOK_AT);
+  useFrame(() => {
+    // Central, slightly elevated seated position
+    camera.position.set(0, 1.4, 1.2);
 
-      if (flyInProgress.current >= 1) {
-        flyInComplete.current = true;
-      }
-      return;
-    }
+    // Bounded panning coordinates expanded for wide multi-monitor/prop sweeps
+    const targetX = mouse.current.x * 2.0; 
+    const targetY = 1.0 + (-mouse.current.y * 1.0);
+    const targetZ = -1.9; // Focus plane at the monitors
 
-    // Mouse parallax (subtle, after fly-in)
-    target.current.x += (mouse.current.x * 0.15 - target.current.x) * 0.04;
-    target.current.y += (-mouse.current.y * 0.08 - target.current.y) * 0.04;
-    camera.position.x = END_POS.x + target.current.x;
-    camera.position.y = END_POS.y + target.current.y;
-    camera.lookAt(LOOK_AT);
+    dummyTarget.set(targetX, targetY, targetZ);
+    target.current.lerp(dummyTarget, 0.1);
+    camera.lookAt(target.current);
   });
 
   return null;
@@ -81,77 +68,155 @@ function CinematicCamera() {
 function RoomLighting() {
   return (
     <>
-      <ambientLight intensity={0.06} color="#0a0a1e" />
-      {/* Desk spotlight */}
-      <spotLight
-        position={[0, 6, 0]}
-        angle={0.6}
-        penumbra={0.8}
-        intensity={0.4}
-        color="#c4b08a"
-        distance={12}
+      {/* Boosted ambient light to reveal desk textures */}
+      <ambientLight intensity={1.0} color="#050a14" />
+      {/* Omni-directional Desk Light guaranteed to hit the surface, preventing targeting misses */}
+      <pointLight
+        position={[0, 3, -1.0]}
+        intensity={6.0}
+        color="#ffedd6" 
+        distance={20}
         decay={2}
         castShadow
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
       />
-      {/* Monitor glow — blue tint */}
-      <pointLight position={[0, 3, -1]} intensity={0.12} color="#3355aa" distance={5} decay={2} />
+      {/* Main Desk Light — Warm incandescent spot illuminating the keyboard/props */}
+      <spotLight
+        position={[0, 5, -1.8]}
+        target-position={[0, 0, -1.8]}
+        angle={1.2}
+        penumbra={0.4}
+        intensity={28}
+        color="#fff4e6"
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+      />
+
+      {/* Omnidirectional Fill — ensures desk textures aren't pitch black */}
+      <pointLight 
+        position={[0, 4, -1.5]} 
+        intensity={18.0} 
+        color="#ffe8cc"
+        distance={10}
+      />
+
+      {/* Cinematic Thriller Ambience — Deep Blue/Cyan backglow */}
+      <pointLight 
+        position={[0, 4, 3.0]} 
+        intensity={8.0} 
+        color="#0066ff"
+        distance={15}
+        decay={1.5}
+      />
       {/* Red virus accent */}
-      <pointLight position={[-3, 2, 0]} intensity={0.06} color="#aa2222" distance={4} decay={2} />
-      {/* Warm fill from right */}
-      <pointLight position={[3, 2, 0]} intensity={0.03} color="#553311" distance={4} decay={2} />
+      <pointLight position={[-3, 2, 0]} intensity={1.5} color="#aa2222" distance={6} decay={2} />
     </>
+  );
+}
+
+/* ─── Desk UI Wrappers ──────────────────────────────── */
+function LeftMonitorUI() {
+  return (
+    <div style={{
+      width: 1400, height: 950, 
+      display: 'flex',
+      background: 'rgba(5, 7, 12, 0.98)', 
+      borderRadius: 4, border: '2px solid rgba(40, 180, 100, 0.4)',
+      boxShadow: '0 0 40px rgba(40, 180, 100, 0.15), inset 0 0 50px rgba(0,0,0,0.8)', 
+      pointerEvents: 'auto',
+      overflow: 'hidden'
+    }}>
+      <NovaTerminal />
+    </div>
+  );
+}
+
+function RightMonitorUI() {
+  return (
+    <div style={{
+      width: 1000, height: 950, 
+      display: 'flex',
+      background: 'rgba(5, 7, 12, 0.98)', 
+      borderRadius: 4, border: '2px solid rgba(74, 159, 255, 0.4)',
+      boxShadow: '0 0 40px rgba(74, 159, 255, 0.15), inset 0 0 50px rgba(0,0,0,0.8)', 
+      pointerEvents: 'auto',
+      overflow: 'hidden'
+    }}>
+      <DataCarousel />
+    </div>
   );
 }
 
 /* ─── 3D Scene Content ──────────────────────────────── */
 function SceneContent() {
+  const isPhoneRinging = useStoryStore(s => s.isPhoneRinging);
+  const answerPhone = useStoryStore(s => s.answerPhone);
+  const toggleBook = useStoryStore(s => s.toggleBook);
+
+  // Simple ringing pulse animation reference
+  const phoneLightRef = useRef(null);
+  useFrame((state) => {
+    if (isPhoneRinging && phoneLightRef.current) {
+      phoneLightRef.current.intensity = 2.0 + Math.sin(state.clock.elapsedTime * 15) * 1.5;
+    } else if (phoneLightRef.current) {
+      phoneLightRef.current.intensity = 0;
+    }
+  });
+
   return (
     <>
-      <CinematicCamera />
+      <CameraController />
       <RoomLighting />
 
-      {/* Room — base (scale 0.01 already baked in) */}
+      {/* Room — ambient environment */}
       <Room position={[0, 0, 0]} />
 
-      {/* Desk — scaled to fit room
-          office_desk positions are in ~100-unit space, scale brings to room-size */}
-      <Desk
-        scale={[0.035, 0.035, 0.035]}
-        position={[0, 0, -1.5]}
-        rotation={[0, Math.PI, 0]}
-      />
+      {/* The Physical Desk Environment */}
+      <group position={[0, 0, -1.8]} rotation={[0, Math.PI, 0]}>
+        <Desk 
+          scale={[0.035, 0.035, 0.035]} 
+          leftUI={
+            <Html transform position={[0, 36.5, -4.5]} rotation={[-0.20, Math.PI, 0]} scale={1.85}>
+              <div style={{ width: 1400, height: 787, overflow: 'hidden', borderRadius: 10 }}>
+                <LeftMonitorUI />
+              </div>
+            </Html>
+          }
+          rightUI={
+            <Html transform position={[0, 36.5, -4.5]} rotation={[-0.20, Math.PI, 0]} scale={1.85}>
+              <div style={{ width: 1400, height: 787, overflow: 'hidden', borderRadius: 10 }}>
+                <RightMonitorUI />
+              </div>
+            </Html>
+          }
+        />
+      </group>
 
-      {/* Retro Computer — on desk surface
-          rotation-x: -90deg already in model, needs re-orientation */}
-      <RetroComputer
-        scale={[1.8, 1.8, 1.8]}
-        position={[0, 2.62, -2.2]}
-        rotation={[0, Math.PI, 0]}
-      />
-
-      {/* Props — scattered around desk */}
+      {/* Props — placed strictly per Master Architecture Rules */}
       <Book
-        scale={[0.4, 0.4, 0.4]}
-        position={[-1.2, 2.55, -1.0]}
-        rotation={[0, 0.3, 0]}
+        scale={[2.0, 2.0, 2.0]}
+        position={[-1.2, 0.05, -1.2]} // Left of keyboard, firmly on desk
+        rotation={[0, 0.5, 0]}
+        onClick={toggleBook}
+        onPointerOver={() => document.body.style.cursor = 'pointer'}
+        onPointerOut={() => document.body.style.cursor = 'auto'}
       />
-      <Phone
-        scale={[0.008, 0.008, 0.008]}
-        position={[1.5, 2.6, -1.2]}
-        rotation={[0, -0.4, 0]}
-      />
-      <Stationery
-        scale={[0.25, 0.25, 0.25]}
-        position={[1.0, 2.55, -1.5]}
-        rotation={[0, 0.6, 0]}
-      />
+      
+      <group position={[1.4, 0.05, -1.0]}> {/* Angled properly and spaced out */}
+        <Phone
+          scale={[0.035, 0.035, 0.035]} // MASSIVE scale
+          rotation={[0, 0.5, 0]}
+          onClick={() => { if (isPhoneRinging) answerPhone(); }}
+          onPointerOver={() => { if (isPhoneRinging) document.body.style.cursor = 'pointer'; }}
+          onPointerOut={() => document.body.style.cursor = 'auto'}
+        />
+        {/* Ringing indicator light */}
+        <pointLight ref={phoneLightRef} position={[0, 0.1, 0]} color="#ff2222" distance={2} intensity={0} />
+      </group>
 
-      {/* Virus Model — floating near left side of desk */}
+      {/* Virus Model — placed precisely on right side of desk */}
       <VirusModel
-        scale={[0.015, 0.015, 0.015]}
-        position={[-2.5, 3.5, -2.0]}
+        scale={[0.0012, 0.0012, 0.0012]}
+        position={[2.0, 0.2, -1.2]}
       />
 
       {/* Fog for atmosphere */}
@@ -228,47 +293,26 @@ function LoadingFallback() {
 export default function GameScene() {
   return (
     <div className="game-container">
-      {/* 3D Canvas */}
+      {/* Ambient Room Camera and Scene Composition */}
       <Canvas
-        camera={{ position: [0, 6, 8], fov: 55, near: 0.1, far: 50 }}
+        camera={{ position: [0, 1.4, 1.5], fov: 60, near: 0.05, far: 80 }}
         gl={{
           antialias: true,
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 0.7,
+          toneMappingExposure: 0.8,
         }}
+
         shadows
         className="three-bg-canvas"
       >
-        <Suspense fallback={null}>
+        <Suspense fallback={<LoadingFallback />}>
           <SceneContent />
-          {/* Bloom for virus glow only — no SSAO */}
-          <EffectComposer>
-            <Bloom
-              luminanceThreshold={0.8}
-              luminanceSmoothing={0.3}
-              intensity={1.2}
-              mipmapBlur
-            />
-            <Vignette eskil={false} offset={0.3} darkness={0.8} />
-          </EffectComposer>
         </Suspense>
       </Canvas>
 
-      {/* CSS Monitor Overlays — proven hybrid approach */}
-      <div className="monitor-overlay">
+      {/* CSS Monitor Overlays for Header and Ticker */}
+      <div className="monitor-overlay" style={{ pointerEvents: 'none' }}>
         <HudOverlay />
-
-        <div className="monitor-row">
-          <div className="monitor-frame monitor-frame-left">
-            <LeftPanel />
-          </div>
-          <div className="monitor-frame monitor-frame-center">
-            <CenterPanel />
-          </div>
-          <div className="monitor-frame monitor-frame-right">
-            <RightPanel />
-          </div>
-        </div>
       </div>
 
       {/* CRT Effects */}
